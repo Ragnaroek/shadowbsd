@@ -5,4 +5,4 @@ edition = "2024"
 
 [lib]
 name = "sys"
-path = "hostif.rs"
+path = "lib.rs"
