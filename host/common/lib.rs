@@ -1,1 +1,3 @@
-mod console;
+#![no_std]
+
+pub mod console;

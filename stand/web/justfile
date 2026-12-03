@@ -4,7 +4,8 @@ clean:
 build: clean
     cd ../../host/web && just build
     mkdir build/
-    cp ../../host/web/target/wasm32-unknown-unknown/release/shadowbsd_web.wasm build/shadowbsd.wasm
+    cp ../../host/web/target/wasm32-unknown-unknown/release/host_web.wasm build/shadowbsd.wasm
+    cp ../../host/web/host.js build/
     cp index.html build/
 
 serve: build

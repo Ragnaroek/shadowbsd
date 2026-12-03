@@ -1,2 +1,1 @@
-NEXT1: implement a web kernel with console.log console!
-    => impl. hostif! macro to generate the static host functions!
+NEXT: implement a very simple <pre></pre> console

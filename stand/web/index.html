@@ -6,9 +6,13 @@
 </head>
 <body>
     <script type="module">
+      import { env, setMemory } from "./host.js";
+
       const load = await WebAssembly.instantiateStreaming(
-        fetch("./shadowbsd.wasm")
+        fetch("./shadowbsd.wasm"),
+        { env }
       );
+      setMemory(load.instance.exports.memory);
       load.instance.exports.hmain();
     </script>
 </body>
