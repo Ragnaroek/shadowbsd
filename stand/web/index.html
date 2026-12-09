@@ -3,8 +3,31 @@
 <head>
   <meta charset="utf-8">
   <title>ShadowBSD</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #000;
+    }
+    #cons {
+      margin: 0;
+      box-sizing: border-box;
+      width: 100vw;
+      height: 100vh;
+      padding: 0.5em;
+      overflow-y: auto;
+      background: #000;
+      color: #fff;
+      font-family: monospace;
+      font-size: 14px;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+  </style>
 </head>
 <body>
+    <pre id="cons"></pre>
+
     <script type="module">
       import { env, setMemory } from "./host.js";
 

@@ -7,8 +7,6 @@ use kernel;
 
 #[unsafe(no_mangle)]
 pub extern "C" fn hmain() {
-    consoles::setup();
-
     kernel::boot();
 }
 
