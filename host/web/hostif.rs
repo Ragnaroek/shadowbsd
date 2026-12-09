@@ -1,13 +1,14 @@
 use crate::consoles::{DevtoolsCons, PreCons};
-use common::console::Console;
+use common::console::{Console, TeeCons};
+
+type Cons = TeeCons<DevtoolsCons, PreCons>;
 
 #[unsafe(no_mangle)]
 pub fn __host_cons_write(buf: &[u8]) -> usize {
-    //DevtoolsCons::write(buf)
-    PreCons::write(buf)
+    Cons::write(buf)
 }
 
 #[unsafe(no_mangle)]
 pub fn __host_cons_read(buf: &mut [u8]) -> usize {
-    DevtoolsCons::read(buf)
+    Cons::read(buf)
 }
