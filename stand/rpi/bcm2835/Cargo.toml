@@ -1,0 +1,12 @@
+# stand/pi_zero/Cargo.toml
+[package]
+name = "stand-rpi-bcm2835"
+version = "0.0.1"
+edition = "2024"
+
+[[bin]]
+name = "loader"
+path = "start.rs"
+
+[dependencies]
+common = { package = "stand-common", path = "../../common" }

@@ -1,0 +1,17 @@
+set shell := ["sh", "-eu", "-c"]
+
+objdir    := justfile_directory() / "obj"
+jobs      := `sysctl -n hw.ncpu`
+
+deps:
+    sudo pkg install gmake python3
+
+build: check-src
+    mkdir -p {{objdir}}
+    gmake -C src -j{{jobs}} O={{objdir}} PLATFORM=generic LLVM=1
+
+# Submodule present and checked out?
+check-src:
+    @test -f src/Makefile || { \
+      echo "contrib/opensbi/src missing: git submodule update --init contrib/opensbi/src" >&2; \
+      exit 1; }

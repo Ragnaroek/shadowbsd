@@ -1,0 +1,46 @@
+set shell := ["sh", "-eu", "-c"]
+
+root       := justfile_directory() / "../../.."
+build      := justfile_directory() / "build"
+fw_dynamic := root / "contrib/opensbi/obj/platform/generic/firmware/fw_dynamic.bin"
+spl        := root / "contrib/u-boot/build/spl/u-boot-spl.bin"
+mkimage    := root / "contrib/u-boot/build/tools/mkimage"
+
+qemu_args := "-cpu rva22s64,v=true -m 2G -smp 8"
+
+assemble:
+    #!/bin/sh -eu
+    if [ ! -f "{{fw_dynamic}}" ]; then
+        echo "error: OpenSBI not built: {{fw_dynamic}}" >&2
+        echo "       run: just build   (in the contrib/opensbi folder)" >&2
+        exit 1
+    fi
+    if [ ! -f "{{spl}}" ]; then
+        echo "error: U-Boot spl not built: {{spl}}" >&2
+        echo "       run: just build   (in the contrib/u-boot folder)" >&2
+        exit 1
+    fi
+    mkdir -p "{{build}}"
+    cp "{{fw_dynamic}}" "{{build}}/fw_dynamic.bin"
+    cp "{{spl}}" "{{build}}/u-boot-spl.bin"
+
+fit:
+    #!/bin/sh -eu
+    if [ ! -f "{{mkimage}}" ]; then
+        echo "error: U-Boot mkimage not built: {{mkimage}}" >&2
+        echo "       run: just build   (in the contrib/u-boot folder)" >&2
+        exit 1
+    fi
+    {{mkimage}} -f shadow-qemu.its build/shadow.itb
+
+# Device Tree Blob (dtb) for the emulated risc machine. Used by OpenSBI to initialize.
+dtb:
+    qemu-system-riscv64 -M virt,dumpdtb={{build}}/virt.dtb {{qemu_args}}
+
+clean:
+    rm -rf "{{build}}"
+
+run: clean assemble dtb fit
+    qemu-system-riscv64 -M virt {{qemu_args}} -nographic \
+          -bios {{build}}/u-boot-spl.bin \
+          -device loader,file={{build}}/shadow.itb,addr=0x88000000

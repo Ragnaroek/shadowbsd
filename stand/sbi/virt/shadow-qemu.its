@@ -1,0 +1,37 @@
+/dts-v1/;
+/ {
+    description = "ShadowBSD QEMU";
+    #address-cells = <1>;
+
+    images {
+        opensbi {
+            description = "OpenSBI fw_dynamic";
+            data = /incbin/("build/fw_dynamic.bin");
+            type = "firmware"; os = "opensbi"; arch = "riscv";
+            compression = "none";
+            load = <0x80100000>; entry = <0x80100000>;
+        };
+        park {
+            description = "park (placeholder loader)";
+            data = /incbin/("park.bin");
+            type = "standalone"; os = "u-boot"; arch = "riscv";
+            compression = "none";
+            load = <0x81200000>; entry = <0x81200000>;
+        };
+        fdt-1 {
+            description = "QEMU virt DT";
+            data = /incbin/("build/virt.dtb");
+            type = "flat_dt"; arch = "riscv"; compression = "none";
+        };
+    };
+
+    configurations {
+        default = "conf-1";
+        conf-1 {
+            description = "qemu-virt";
+            firmware  = "opensbi";
+            loadables = "park";
+            fdt       = "fdt-1";
+        };
+    };
+};

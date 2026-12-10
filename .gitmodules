@@ -1,0 +1,6 @@
+[submodule "contrib/opensbi/src"]
+	path = contrib/opensbi/src
+	url = https://github.com/riscv-software-src/opensbi
+[submodule "contrib/u-boot/src"]
+	path = contrib/u-boot/src
+	url = https://github.com/u-boot/u-boot.git

@@ -1,2 +1,5 @@
+NEXT: stand/sbi/virt
+=> Fix FDT error!
+
 NEXT: pi_zero console impl!
 NEXT1: process 0?

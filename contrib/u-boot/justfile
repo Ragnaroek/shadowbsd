@@ -1,0 +1,24 @@
+src    := justfile_directory() / "src"
+out    := justfile_directory() / "build"
+cfg    := justfile_directory() / "qemu-spl.config"
+cross  := "riscv64-none-elf-"
+ubmake := "gmake -C " + src + " O=" + out + " HOSTCC=cc CROSS_COMPILE=" + cross
+
+deps:
+    sudo pkg install riscv64-none-elf-gcc riscv64-none-elf-binutils bison swig
+
+spl: check-src
+    mkdir -p {{out}}
+    {{ubmake}} qemu-riscv64_spl_defconfig
+    cat {{cfg}} >> {{out}}/.config
+    {{ubmake}} olddefconfig
+    {{ubmake}} -j`sysctl -n hw.ncpu` spl/u-boot-spl.bin tools
+
+clean:
+    rm -rf {{out}}
+
+# Submodule present and checked out?
+check-src:
+    @test -f src/Makefile || { \
+      echo "contrib/u-boot/src missing: git submodule update --init contrib/u-boot/src" >&2; \
+      exit 1; }
