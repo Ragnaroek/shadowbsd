@@ -1,0 +1,11 @@
+[package]
+name = "stand-sbi-loader"
+version = "0.0.1"
+edition = "2024"
+
+[[bin]]
+name = "loader"
+path = "main.rs"
+
+[dependencies]
+common = { package = "stand-common", path = "../../common" }

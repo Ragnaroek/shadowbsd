@@ -1,4 +1,3 @@
-# stand/pi_zero/Cargo.toml
 [package]
 name = "stand-rpi-bcm2835"
 version = "0.0.1"

@@ -1,12 +1,14 @@
 set shell := ["sh", "-eu", "-c"]
 
-root       := justfile_directory() / "../../.."
+root       := justfile_directory() / "../../../.."
 build      := justfile_directory() / "build"
 fw_dynamic := root / "contrib/opensbi/obj/platform/generic/firmware/fw_dynamic.bin"
 spl        := root / "contrib/u-boot/build/spl/u-boot-spl.bin"
 mkimage    := root / "contrib/u-boot/build/tools/mkimage"
 
 qemu_args := "-cpu rva22s64,v=true -m 2G -smp 8"
+
+loader := justfile_directory() / "../../loader"
 
 assemble:
     #!/bin/sh -eu
@@ -37,10 +39,17 @@ fit:
 dtb:
     qemu-system-riscv64 -M virt,dumpdtb={{build}}/virt.dtb {{qemu_args}}
 
+loader:
+    cd {{loader}} && LOADER_LDSCRIPT={{justfile_directory()}}/link.ld cargo build --release
+    mkdir -p "{{build}}"
+    cp {{loader}}/target/riscv64gc-unknown-none-elf/release/loader {{build}}/
+    objcopy -O binary {{build}}/loader {{build}}/loader.bin
+    rm {{build}}/loader
+
 clean:
     rm -rf "{{build}}"
 
-run: clean assemble dtb fit
+run: clean loader assemble dtb fit
     qemu-system-riscv64 -M virt {{qemu_args}} -nographic \
           -bios {{build}}/u-boot-spl.bin \
           -device loader,file={{build}}/shadow.itb,addr=0x88000000
