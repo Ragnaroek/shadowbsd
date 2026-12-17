@@ -3,7 +3,7 @@
     "rust-analyzer": {
       "initialization_options": {
         "cargo": {
-          "target": "wasm32-unknown-unknown"
+          "target": "riscv64gc-unknown-none-elf" // "wasm32-unknown-unknown"
         },
         "check": {
           "allTargets": false

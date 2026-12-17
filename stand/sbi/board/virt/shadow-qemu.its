@@ -11,9 +11,9 @@
             compression = "none";
             load = <0x80100000>; entry = <0x80100000>;
         };
-        park {
-            description = "park (placeholder loader)";
-            data = /incbin/("park.bin");
+        loader {
+            description = "ShadowBSD loader";
+            data = /incbin/("build/loader.bin");
             type = "standalone"; os = "u-boot"; arch = "riscv";
             compression = "none";
             load = <0x81200000>; entry = <0x81200000>;
@@ -30,7 +30,7 @@
         conf-1 {
             description = "qemu-virt";
             firmware  = "opensbi";
-            loadables = "park";
+            loadables = "loader";
             fdt       = "fdt-1";
         };
     };
