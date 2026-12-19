@@ -1,0 +1,7 @@
+target := "riscv64imac-unknown-none-elf"
+
+clean:
+    cargo clean
+
+build:
+    cargo build --release --target {{target}}

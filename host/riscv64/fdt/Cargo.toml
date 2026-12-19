@@ -1,0 +1,14 @@
+[package]
+name = "host-riscv64-fdt"
+version = "0.0.1"
+edition = "2024"
+
+[[bin]]
+name = "host-riscv64-fdt"
+path = "hmain.rs"
+
+[dependencies]
+arch = { package = "host-risc64-arch", path = "../arch" }
+kernel = { path = "../../../sys/kernel" }
+sys = { path = "../../../sys/sys" }
+common = { path = "../../common" }

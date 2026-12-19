@@ -1,0 +1,11 @@
+[package]
+name = "host-risc64-arch"
+version = "0.0.1"
+edition = "2024"
+
+[lib]
+name = "arch"
+path = "lib.rs"
+
+[dependencies]
+common = { path = "../../common" }

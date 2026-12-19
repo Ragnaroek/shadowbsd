@@ -1,5 +1,4 @@
-NEXT: compile a ??sbi?? host and load it!
+NEXT: package the host/riscv/fdt binary in stand/sbi and load this instead of park.bin
+==> inspect binary with mule!
 
-
-NEXT: pi_zero console impl!
-NEXT1: process 0?
+TODO: restructure host/web to host/wasm32/, host/wasm32/web and host/wasm32/arch
