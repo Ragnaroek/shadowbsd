@@ -5,3 +5,4 @@ clean:
 
 build:
     cargo build --release --target {{target}}
+    cp target/{{target}}/release/host-riscv64-fdt build/

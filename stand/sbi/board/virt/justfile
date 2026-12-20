@@ -9,6 +9,7 @@ mkimage    := root / "contrib/u-boot/build/tools/mkimage"
 qemu_args := "-cpu rva22s64,v=true -m 2G -smp 8"
 
 loader := justfile_directory() / "../../loader"
+host := root / "host/riscv64/fdt"
 
 assemble:
     #!/bin/sh -eu
@@ -49,7 +50,11 @@ loader:
 clean:
     rm -rf "{{build}}"
 
-run: clean loader assemble dtb fit
+host:
+    cd {{host}} && just build
+    cp {{host}}/build/host-riscv64-fdt build/
+
+run: clean loader host assemble dtb fit
     qemu-system-riscv64 -M virt {{qemu_args}} -nographic \
           -bios {{build}}/u-boot-spl.bin \
           -device loader,file={{build}}/shadow.itb,addr=0x88000000

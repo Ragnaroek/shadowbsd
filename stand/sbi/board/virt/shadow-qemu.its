@@ -23,6 +23,14 @@
             data = /incbin/("build/virt.dtb");
             type = "flat_dt"; arch = "riscv"; compression = "none";
         };
+        host {
+            description = "ShadowBSD host+kernel (ELF)";
+            data = /incbin/("build/host-riscv64-fdt");
+            type = "standalone";
+            arch = "riscv";
+            compression = "none";
+            load = <0x84000000>;      /* staging buffer, NOT the link address */
+        };
     };
 
     configurations {

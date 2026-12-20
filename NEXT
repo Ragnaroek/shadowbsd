@@ -1,4 +1,4 @@
-NEXT: package the host/riscv/fdt binary in stand/sbi and load this instead of park.bin
+NEXT: implement the host+kernel loader!
 ==> inspect binary with mule!
 
 TODO: restructure host/web to host/wasm32/, host/wasm32/web and host/wasm32/arch
